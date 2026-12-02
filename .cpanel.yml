@@ -1,0 +1,8 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/kelas/public_html/
+    - /bin/mkdir -p $DEPLOYPATH/storage/uploads
+    - /usr/bin/rsync -av --delete --exclude='.git*' --exclude='.cpanel.yml' --exclude='*.sql' --exclude='*.md' --exclude='config.php' --exclude='storage/uploads/*' --exclude='php.ini' --exclude='.htaccess' --exclude='.well-known/' --exclude='cgi-bin/' ./ $DEPLOYPATH
+    - /bin/cp -n config.php $DEPLOYPATH/config.php
+    - /bin/cp -f storage/uploads/.htaccess $DEPLOYPATH/storage/uploads/.htaccess
